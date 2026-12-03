@@ -1,0 +1,3 @@
+package lms;
+import jakarta.persistence.*;import java.util.*;import org.springframework.stereotype.Repository;import org.springframework.web.server.ResponseStatusException;import org.springframework.http.HttpStatus;
+@Repository class Store { @PersistenceContext EntityManager em; <T extends Row>T get(Class<T> c,Long id){T x=id==null?null:em.find(c,id);if(x==null)throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Not found");return x;} <T extends Row>List<T> all(Class<T> c){return em.createQuery("select x from "+c.getSimpleName()+" x order by x.id",c).getResultList();} <T extends Row>T save(T x){if(x.id==null){em.persist(x);return x;}return em.merge(x);} void delete(Row x){em.remove(x);} }
